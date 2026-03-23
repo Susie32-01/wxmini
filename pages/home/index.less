@@ -1,39 +1,62 @@
-@import '/variable.less';
-
-@home-tab-item-height: 96rpx;
-
 .home-container {
-  height: calc(100vh - @tab-bar-height);
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
 
-  .home-content {
-    height: calc(100% - @nav-bar-height);
-  }
+.section {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  cursor: pointer;
+  transition: transform 0.3s ease;
 
-  .t-tabs {
-    --td-tab-item-tag-height: @home-tab-item-height;
-    --td-tab-font-size: @font-size-small;
-    width: 100%;
-    height: 100%;
-
-    &__content {
-      height: calc(100% - @home-tab-item-height);
-      overflow: auto;
-      background-color: @bg-color;
-    }
-  }
-
-  .home-card-list {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 24rpx 12rpx;
-    padding: 24rpx;
-    background-color: @bg-color;
+  &:hover {
+    transform: translateY(-2rpx);
   }
 }
 
-.home-release {
-  position: fixed;
-  bottom: 208rpx;
-  right: 32rpx;
+.section-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.ideas-icon {
+    background-color: #e3f2fd;
+  }
+
+  &.notes-icon {
+    background-color: #fff3e0;
+  }
+
+  &.games-icon {
+    background-color: #e8f5e8;
+  }
+
+  &.todo-icon {
+    background-color: #fff8e1;
+  }
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+.section-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  flex: 2;
 }

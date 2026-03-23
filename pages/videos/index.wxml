@@ -1,0 +1,5 @@
+<view class="videos-container">
+  <view class="videos-content">
+    <text class="videos-placeholder">视频分区内容</text>
+  </view>
+</view>

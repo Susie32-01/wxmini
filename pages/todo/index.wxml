@@ -1,0 +1,60 @@
+<view class="todo-container">
+  <view class="header">
+    <text class="title">待办提醒</text>
+    <button class="add-btn" bindtap="addTodo">+</button>
+  </view>
+  
+  <view class="todo-list" wx:if="{{todos.length > 0}}">
+    <view 
+      class="todo-item" 
+      wx:for="{{todos}}" 
+      wx:key="index"
+    >
+      <view class="todo-content">
+        <view class="todo-checkbox" bindtap="toggleTodo" data-index="{{index}}">
+          <view class="checkbox-inner" wx:if="{{item.completed}}"></view>
+        </view>
+        <view class="todo-text" style="text-decoration: {{item.completed ? 'line-through' : 'none'}}; color: {{item.completed ? '#999' : '#333'}};">
+          <text class="todo-title">{{item.title}}</text>
+          <text class="todo-desc">{{item.desc || ''}}</text>
+        </view>
+      </view>
+      <view class="todo-actions">
+        <view class="todo-date">{{item.date}}</view>
+        <view class="action-buttons">
+          <button class="edit-btn" bindtap="editTodo" data-index="{{index}}">编辑</button>
+          <button class="delete-btn" bindtap="deleteTodo" data-index="{{index}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="empty-state" wx:else>
+    <view class="empty-icon"></view>
+    <text class="empty-text">还没有待办事项</text>
+    <text class="empty-hint">点击右上角按钮添加</text>
+  </view>
+  
+  <!-- 编辑面板 -->
+  <view class="edit-panel" wx:if="{{showEditPanel}}">
+    <view class="edit-header">
+      <text class="edit-title">{{isEditing ? '编辑待办' : '新增待办'}}</text>
+      <view class="edit-actions">
+        <button class="cancel-btn" bindtap="cancelEdit">取消</button>
+        <button class="save-btn" bindtap="saveTodo">保存</button>
+      </view>
+    </view>
+    <input 
+      class="todo-input" 
+      placeholder="请输入待办标题" 
+      value="{{currentTodo.title}}" 
+      bindinput="onTitleChange"
+    />
+    <textarea 
+      class="todo-textarea" 
+      placeholder="请输入详情（可选）" 
+      value="{{currentTodo.desc}}" 
+      bindinput="onDescChange"
+    />
+  </view>
+</view>

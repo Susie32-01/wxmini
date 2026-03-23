@@ -1,0 +1,86 @@
+<view class="mine-container">
+  <view class="game-header">
+    <view class="score-container">
+      <text class="score-label">地雷数</text>
+      <text class="score-value">{{mineCount}}</text>
+    </view>
+    <view class="control-button" bindtap="restartGame">
+      <text>{{gameStatus === 'playing' ? '重新开始' : '开始游戏'}}</text>
+    </view>
+    <view class="time-container">
+      <text class="time-label">时间</text>
+      <text class="time-value">{{time}}</text>
+    </view>
+  </view>
+  
+  <view class="game-board">
+    <view class="row" wx:for="{{board}}" wx:key="index">
+      <view 
+        class="cell {{item2.isRevealed ? 'revealed' : ''}} {{item2.isFlagged ? 'flagged' : ''}} {{item2.isMine && item2.isRevealed ? 'mine' : ''}} {{item2.isExploded ? 'exploded' : ''}}"
+        wx:for="{{item}}" 
+        wx:for-item="item2"
+        wx:for-index="subIndex"
+        wx:key="subIndex"
+        bindtap="revealCell"
+        bindlongpress="toggleFlag"
+        data-row="{{index}}"
+        data-col="{{subIndex}}"
+      >
+        <text wx:if="{{item2.isRevealed && !item2.isMine && item2.adjacentMines > 0}}">{{item2.adjacentMines}}</text>
+        <text wx:if="{{item2.isFlagged}}">🚩</text>
+        <text wx:if="{{item2.isMine && item2.isRevealed}}">💣</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="game-over-overlay" wx:if="{{gameStatus === 'gameOver'}}">
+    <view class="game-over-content">
+      <text class="game-over-title">游戏结束！</text>
+      <text class="game-over-score">用时: {{time}}秒</text>
+      <button class="game-over-button" bindtap="restartGame">重新开始</button>
+    </view>
+  </view>
+  
+  <view class="game-win-overlay" wx:if="{{gameStatus === 'win'}}">
+    <view class="game-win-content">
+      <text class="game-win-title">恭喜你赢了！</text>
+      <text class="game-win-score">用时: {{time}}秒</text>
+      <button class="game-win-button" bindtap="restartGame">再玩一次</button>
+    </view>
+  </view>
+  
+  <view class="difficulty">
+    <button bindtap="setDifficulty" data-rows="9" data-cols="9" data-mine-count="10" class="{{difficulty === 'easy' ? 'active' : ''}}">简单</button>
+    <button bindtap="setDifficulty" data-rows="16" data-cols="16" data-mine-count="40" class="{{difficulty === 'medium' ? 'active' : ''}}">中等</button>
+    <button bindtap="setDifficulty" data-rows="30" data-cols="16" data-mine-count="99" class="{{difficulty === 'hard' ? 'active' : ''}}">困难</button>
+    <button bindtap="toggleRankings" class="rankings-btn">排名</button>
+  </view>
+  
+  <!-- 排名弹窗 -->
+  <view class="rankings-overlay" wx:if="{{showRankings}}">
+    <view class="rankings-content">
+      <view class="rankings-header">
+        <text class="rankings-title">游戏排名</text>
+        <button bindtap="closeRankings" class="close-btn">关闭</button>
+      </view>
+      
+      <view class="rankings-tab">
+        <button bindtap="setRankingTab" data-tab="easy" class="{{rankingTab === 'easy' ? 'active' : ''}}">简单</button>
+        <button bindtap="setRankingTab" data-tab="medium" class="{{rankingTab === 'medium' ? 'active' : ''}}">中等</button>
+        <button bindtap="setRankingTab" data-tab="hard" class="{{rankingTab === 'hard' ? 'active' : ''}}">困难</button>
+      </view>
+      
+      <view class="rankings-list">
+        <view class="ranking-item" wx:for="{{rankings[rankingTab]}}" wx:key="index">
+          <text class="rank-number">{{index + 1}}</text>
+          <text class="rank-username">{{item.username}}</text>
+          <text class="rank-time">{{item.time}}秒</text>
+          <text class="rank-date">{{item.date}}</text>
+        </view>
+        <view class="no-rankings" wx:if="{{rankings[rankingTab].length === 0}}">
+          <text>暂无排名记录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

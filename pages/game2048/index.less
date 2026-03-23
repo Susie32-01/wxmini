@@ -1,0 +1,371 @@
+.game2048-container {
+  padding: 30rpx;
+  padding-top: 100rpx;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-header {
+  width: 100%;
+  max-width: 500rpx;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.score-container,
+.best-container {
+  background-color: #333;
+  border-radius: 8rpx;
+  padding: 15rpx 30rpx;
+  color: white;
+  text-align: center;
+}
+
+.score-label,
+.best-label {
+  font-size: 20rpx;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.score-value,
+.best-value {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.game-board {
+  width: 100%;
+  max-width: 500rpx;
+  background-color: #d1d1d1;
+  border-radius: 16rpx;
+  padding: 15rpx;
+  margin-bottom: 30rpx;
+  position: relative;
+  touch-action: none;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 10rpx 10rpx;
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.grid-cell {
+  border-radius: 8rpx;
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
+}
+
+.tiles-container {
+  position: absolute;
+  top: 15rpx;
+  left: 15rpx;
+  right: 15rpx;
+  bottom: 15rpx;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 10rpx 10rpx;
+}
+
+.tile {
+  border-radius: 8rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 48rpx;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.tile.new {
+  animation: appear 0.2s ease;
+}
+
+@keyframes appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes merge {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tile.merged {
+  animation: merge 0.3s ease;
+}
+
+.tile-2 {
+  background-color: #eee4da;
+  color: #776e65;
+}
+
+.tile-4 {
+  background-color: #ede0c8;
+  color: #776e65;
+}
+
+.tile-8 {
+  background-color: #f2b179;
+  color: white;
+}
+
+.tile-16 {
+  background-color: #f59563;
+  color: white;
+}
+
+.tile-32 {
+  background-color: #f67c5f;
+  color: white;
+}
+
+.tile-64 {
+  background-color: #f65e3b;
+  color: white;
+}
+
+.tile-128 {
+  background-color: #edcf72;
+  color: white;
+  box-shadow: 0 0 30rpx 10rpx rgba(243, 215, 116, 0.31746031746031744);
+}
+
+.tile-256 {
+  background-color: #edcc61;
+  color: white;
+  box-shadow: 0 0 30rpx 10rpx rgba(243, 215, 116, 0.3968253968253968);
+}
+
+.tile-512 {
+  background-color: #edc850;
+  color: white;
+  box-shadow: 0 0 30rpx 10rpx rgba(243, 215, 116, 0.47619047619047616);
+}
+
+.tile-1024 {
+  background-color: #edc53f;
+  color: white;
+  box-shadow: 0 0 30rpx 10rpx rgba(243, 215, 116, 0.5555555555555556);
+  font-size: 36rpx;
+}
+
+.tile-2048 {
+  background-color: #edc22e;
+  color: white;
+  box-shadow: 0 0 30rpx 10rpx rgba(243, 215, 116, 0.6349206349206349);
+  font-size: 36rpx;
+}
+
+.game-controls {
+  width: 100%;
+  max-width: 500rpx;
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.control-button {
+  flex: 1;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  border: none;
+  outline: none;
+}
+
+.restart-button {
+  background-color: #8f7a66;
+  color: white;
+}
+
+.undo-button {
+  background-color: #bbada0;
+  color: white;
+}
+
+.rank-button {
+  background-color: #8f7a66;
+  color: white;
+}
+
+.game-over-overlay,
+.game-won-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(238, 228, 218, 0.73);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.game-over-content,
+.game-won-content {
+  background-color: white;
+  padding: 40rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  box-shadow: 0 0 30rpx rgba(0, 0, 0, 0.2);
+}
+
+.game-over-title,
+.game-won-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #776e65;
+}
+
+.game-over-score,
+.game-won-score {
+  font-size: 28rpx;
+  margin-bottom: 30rpx;
+  color: #776e65;
+}
+
+.game-over-button,
+.game-won-button {
+  padding: 20rpx 40rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  border: none;
+  outline: none;
+  margin: 10rpx;
+}
+
+.game-over-button {
+  background-color: #8f7a66;
+  color: white;
+}
+
+.game-won-button {
+  background-color: #8f7a66;
+  color: white;
+}
+
+.rankings-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(238, 228, 218, 0.73);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.rankings-content {
+  background-color: white;
+  padding: 40rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  box-shadow: 0 0 30rpx rgba(0, 0, 0, 0.2);
+  width: 80%;
+  max-width: 500rpx;
+}
+
+.rankings-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+  color: #776e65;
+}
+
+.rankings-list {
+  margin-bottom: 30rpx;
+  max-height: 500rpx;
+  overflow-y: auto;
+}
+
+.ranking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.ranking-rank {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #776e65;
+  width: 40rpx;
+}
+
+.ranking-user {
+  font-size: 24rpx;
+  color: #776e65;
+  flex: 1;
+  margin-left: 10rpx;
+}
+
+.ranking-score {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #f67c5f;
+  width: 80rpx;
+  text-align: center;
+}
+
+.ranking-date {
+  font-size: 20rpx;
+  color: #999;
+  width: 150rpx;
+  text-align: right;
+}
+
+.no-rankings {
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.rankings-button {
+  padding: 20rpx 40rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  border: none;
+  outline: none;
+  background-color: #8f7a66;
+  color: white;
+  margin-top: 20rpx;
+}

@@ -1,0 +1,14 @@
+<view class="games-container">
+  <view class="games-list">
+    <view class="game-card" bindtap="navigateToMineGame">
+      <view class="game-icon mine-icon"></view>
+      <text class="game-title">扫雷</text>
+      <text class="game-desc">经典扫雷游戏</text>
+    </view>
+    <view class="game-card" bindtap="navigateTo2048Game">
+      <view class="game-icon game2048-icon"></view>
+      <text class="game-title">2048</text>
+      <text class="game-desc">经典2048游戏</text>
+    </view>
+  </view>
+</view>

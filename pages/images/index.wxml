@@ -1,0 +1,5 @@
+<view class="images-container">
+  <view class="images-content">
+    <text class="images-placeholder">图片分区内容</text>
+  </view>
+</view>

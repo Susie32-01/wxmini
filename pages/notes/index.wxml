@@ -1,0 +1,49 @@
+<view class="notes-container">
+  <view class="header">
+    <text class="title">记事本</text>
+    <button class="add-btn" bindtap="addNote">+</button>
+  </view>
+  
+  <view class="notes-list" wx:if="{{notes.length > 0}}">
+    <view 
+      class="note-item" 
+      wx:for="{{notes}}" 
+      wx:key="index"
+      bindtap="editNote"
+      data-index="{{index}}"
+    >
+      <text class="note-title">{{item.title || '无标题'}}</text>
+      <text class="note-content">{{item.content.substring(0, 50)}}{{item.content.length > 50 ? '...' : ''}}</text>
+      <text class="note-date">{{item.date}}</text>
+    </view>
+  </view>
+  
+  <view class="empty-state" wx:else>
+    <view class="empty-icon"></view>
+    <text class="empty-text">还没有笔记</text>
+    <text class="empty-hint">点击右上角按钮添加</text>
+  </view>
+  
+  <!-- 编辑面板 -->
+  <view class="edit-panel" wx:if="{{showEditPanel}}">
+    <view class="edit-header">
+      <text class="edit-title">{{isEditing ? '编辑笔记' : '新建笔记'}}</text>
+      <view class="edit-actions">
+        <button class="cancel-btn" bindtap="cancelEdit">取消</button>
+        <button class="save-btn" bindtap="saveNote">保存</button>
+      </view>
+    </view>
+    <input 
+      class="note-input" 
+      placeholder="请输入标题" 
+      value="{{currentNote.title}}" 
+      bindinput="onTitleChange"
+    />
+    <textarea 
+      class="note-textarea" 
+      placeholder="请输入内容" 
+      value="{{currentNote.content}}" 
+      bindinput="onContentChange"
+    />
+  </view>
+</view>

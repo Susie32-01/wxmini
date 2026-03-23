@@ -1,0 +1,5 @@
+<view class="reading-container">
+  <view class="reading-content">
+    <text class="reading-placeholder">阅读分区内容</text>
+  </view>
+</view>
